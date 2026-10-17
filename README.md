@@ -8,6 +8,11 @@ Herramientas para crear videos de YouTube con **Claude Code** (app de escritorio
 
 ## Instalar (una sola vez)
 
+### 0. Acceso (el repo es privado)
+
+1. Pásale tu **usuario de GitHub** a Leiner para que te invite, y **acepta la invitación** (llega por mail o en github.com/notifications).
+2. Conecta GitHub en tu PC: instala **GitHub CLI** (`winget install GitHub.cli` en Windows, `brew install gh` en Mac) y corre `gh auth login` → GitHub.com → HTTPS → "Login with a web browser".
+
 ### 1. Agregar el marketplace e instalar el plugin
 
 En Claude Code, escribe estos dos comandos:
@@ -53,6 +58,8 @@ En Claude Code escribe, por ejemplo: **"extraer ADN de @nombredelcanal"**.
 - **"FALTA …" en el chequeo:** instala lo que indica y vuelve a intentar.
 - **Error 403 al bajar un video:** pide que lo corra de nuevo; solo rehace lo que falló.
 - **Dejó de funcionar de un día para otro:** actualiza yt-dlp con el comando de la tabla (YouTube cambia seguido).
+- **"Repository not found" al agregar el marketplace:** todavía no aceptaste la invitación o no corriste `gh auth login`.
+- **La actualización automática no baja versiones nuevas:** como el repo es privado, la actualización al abrir Claude Code puede necesitar un token. Corre `gh auth token`, copia el resultado y guárdalo como variable de entorno `GITHUB_TOKEN` (Windows: `setx GITHUB_TOKEN "el_token"`). O actualiza a mano con `/plugin marketplace update extractoradnchannel`.
 
 ---
 
