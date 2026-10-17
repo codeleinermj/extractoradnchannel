@@ -1,4 +1,4 @@
-# Leiner — plugins para Claude Code
+# extractoradnchannel — EXTRACTOR ADN para Claude Code
 
 Herramientas para crear videos de YouTube con **Claude Code** (app de escritorio, pestaña Code, o terminal).
 
