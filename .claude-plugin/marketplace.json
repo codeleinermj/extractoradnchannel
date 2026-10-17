@@ -1,0 +1,17 @@
+{
+  "name": "extractoradnchannel",
+  "owner": {
+    "name": "Leiner"
+  },
+  "metadata": {
+    "description": "Herramientas de Leiner para crear videos de YouTube con Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "extractor-adn",
+      "source": "./plugins/extractor-adn",
+      "description": "Extrae el ADN de un canal de YouTube y entrega 'ADN - [Canal] (@usuario).pdf'.",
+      "version": "1.0.0"
+    }
+  ]
+}

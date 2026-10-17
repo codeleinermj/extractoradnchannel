@@ -1,0 +1,8 @@
+{
+  "name": "extractor-adn",
+  "version": "1.0.0",
+  "description": "Extrae el ADN de un canal de YouTube (guion, títulos, miniaturas, estilo visual, edición medida, fórmula viral) y entrega 'ADN - [Canal] (@usuario).pdf'.",
+  "author": {
+    "name": "Leiner"
+  }
+}
