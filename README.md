@@ -1,73 +1,62 @@
-# extractoradnchannel — EXTRACTOR ADN para Claude Code
+# Extractor ADN · plugin para Claude Code
 
-Herramientas para crear videos de YouTube con **Claude Code** (app de escritorio, pestaña Code, o terminal).
+Plugin para **Claude Code** que analiza un canal de YouTube y genera un informe en PDF con su "ADN": títulos, miniaturas, estructura de los guiones, estilo visual, ritmo de edición y qué tienen en común sus videos más vistos.
 
-| Plugin | Qué hace |
-|---|---|
-| **extractor-adn** | Analiza un canal de YouTube y entrega **"ADN - [Canal] (@usuario).pdf"**: títulos, miniaturas, estilo visual, guion, edición medida y fórmula viral. |
+Lo armé para estudiar canales antes de crear contenido propio, y como práctica de cómo empaquetar una **skill** con **scripts** en un plugin que se instala con dos comandos.
 
-## Instalar (una sola vez)
+## Cómo funciona
 
-### 0. Acceso (el repo es privado)
+1. Le pedís a Claude Code: **"extraer ADN de @nombredelcanal"**.
+2. Un script en Python lista los videos del canal y propone los 5 más vistos de los últimos 4 meses, más uno de contraste.
+3. Otro script baja los datos necesarios (transcripciones, fotogramas, miniaturas) y **mide** la edición: segundos por corte, ritmo de la narración, volumen y silencios.
+4. Claude hace el análisis a partir de esos datos, marcando cada afirmación como **[medido]**, **[observado]** o **[deducido]** para no inventar nada.
+5. Un último script arma el **PDF** y lo guarda en tu carpeta.
 
-1. Pásale tu **usuario de GitHub** a Leiner para que te invite, y **acepta la invitación** (llega por mail o en github.com/notifications).
-2. Conecta GitHub en tu PC: instala **GitHub CLI** (`winget install GitHub.cli` en Windows, `brew install gh` en Mac) y corre `gh auth login` → GitHub.com → HTTPS → "Login with a web browser".
+```
+plugins/extractor-adn/
+├── .claude-plugin/plugin.json      # datos del plugin
+└── skills/extractor-adn/
+    ├── SKILL.md                    # instrucciones para el agente
+    ├── references/plantilla.md     # estructura del informe
+    └── scripts/
+        ├── collect.py              # lista videos, baja datos y mide la edición
+        └── build_pdf.py            # arma el PDF
+```
 
-### 1. Agregar el marketplace e instalar el plugin
+## Instalación
 
-En Claude Code, escribe estos dos comandos:
+En Claude Code:
 
 ```
 /plugin marketplace add codeleinermj/extractoradnchannel
 /plugin install extractor-adn@extractoradnchannel
 ```
 
-Después **cierra y vuelve a abrir Claude Code**.
+Después cerrá y volvé a abrir Claude Code.
 
-### 2. Activar la actualización automática
-
-Escribe `/plugin`, entra en **Marketplaces**, elige **extractoradnchannel** y activa **auto-update**. Así, cada vez que abras Claude Code, se baja la última versión sola.
-
-Para actualizar a mano en cualquier momento:
-
-```
-/plugin marketplace update extractoradnchannel
-```
-
-### 3. Instalar lo que usa el extractor
+### Requisitos
 
 | Qué | Windows | Mac |
 |---|---|---|
-| Python 3.9+ | python.org (marca "Add Python to PATH") | ya viene, o `brew install python` |
+| Python 3.9+ | python.org (marcar "Add Python to PATH") | ya viene, o `brew install python` |
 | yt-dlp y markdown | `python -m pip install --user -U yt-dlp markdown` | `python3 -m pip install --user -U yt-dlp markdown` |
 | ffmpeg | `winget install Gyan.FFmpeg` | `brew install ffmpeg` |
-| Edge o Chrome | Edge ya viene en Windows | instala Google Chrome |
+| Edge o Chrome | Edge ya viene en Windows | instalar Google Chrome |
 
-La primera vez que lo uses, el extractor revisa que todo esté instalado y te dice qué falta.
-
-## Usar
-
-En Claude Code escribe, por ejemplo: **"extraer ADN de @nombredelcanal"**.
-
-1. Te propone los 5 videos con más vistas de los **últimos 4 meses** + 1 de contraste. Escribe **"empezar"** o cambia los que quieras.
-2. La primera vez te pregunta **en qué carpeta guardas tu biblioteca de ADN**. Se guarda en `~/.extractor-adn/biblioteca.txt`; las actualizaciones no la borran.
-3. Mide todo (unos 3–4 minutos), escribe el análisis y guarda el PDF en tu biblioteca.
+La primera vez, el plugin revisa que todo esté instalado y avisa qué falta.
 
 ## Si algo falla
 
-- **"FALTA …" en el chequeo:** instala lo que indica y vuelve a intentar.
-- **Error 403 al bajar un video:** pide que lo corra de nuevo; solo rehace lo que falló.
-- **Dejó de funcionar de un día para otro:** actualiza yt-dlp con el comando de la tabla (YouTube cambia seguido).
-- **"Repository not found" al agregar el marketplace:** todavía no aceptaste la invitación o no corriste `gh auth login`.
-- **La actualización automática no baja versiones nuevas:** como el repo es privado, la actualización al abrir Claude Code puede necesitar un token. Corre `gh auth token`, copia el resultado y guárdalo como variable de entorno `GITHUB_TOKEN` (Windows: `setx GITHUB_TOKEN "el_token"`). O actualiza a mano con `/plugin marketplace update extractoradnchannel`.
+- **"FALTA …" en el chequeo:** instalá lo que indica y volvé a intentar.
+- **Error 403 al bajar un video:** pedile que lo corra de nuevo; solo rehace lo que falló.
+- **Dejó de funcionar de un día para otro:** actualizá yt-dlp con el comando de la tabla (YouTube cambia seguido).
 
----
+## Para actualizar el plugin
 
-## Para quien mantiene el repo
+1. Editar los archivos en `plugins/extractor-adn/skills/extractor-adn/`.
+2. Subir la versión en `plugins/extractor-adn/.claude-plugin/plugin.json` y en `.claude-plugin/marketplace.json`.
+3. Validar con `claude plugin validate .`
 
-1. Edita los archivos en `plugins/extractor-adn/skills/extractor-adn/`.
-2. **Sube el número de versión** en `plugins/extractor-adn/.claude-plugin/plugin.json` **y** en `.claude-plugin/marketplace.json` (ej.: 1.0.0 → 1.0.1). Sin cambio de versión, el equipo no recibe la actualización.
-3. Revisa: `claude plugin validate .`
-4. `git commit` y `git push`.
+## Tecnologías
 
-**Creado por: Leiner**
+`Python` · `yt-dlp` · `FFmpeg` · `Claude Code (plugins y skills)`
